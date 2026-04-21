@@ -1,0 +1,49 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.slider_b {
+  height: 300px;
+
+  display: flex;
+}
+
+.slider_b_element {
+  width: 100px;
+  height: 80%;
+
+  /* https://smoothshadows.com/#djEsMSwzLDAuMDgsMjQsMzIsMCwjMDMwNzEyLCNmM2Y0ZjYsI2ZmZmZmZiwy */
+  box-shadow:
+    0px 4px 3px rgba(3, 7, 18, 0.03),
+    0px 14px 11px rgba(3, 7, 18, 0.05),
+    0px 32px 24px rgba(3, 7, 18, 0.08);
+
+  background-color: blueviolet;
+
+  transform: perspective(250px) rotateY(20deg) translateX(-20px);
+
+  transform-origin: 50% 50%;
+
+  transition: all 250ms ease-in-out;
+}
+
+.slider_b_element:hover {
+  z-index: 2;
+
+  background-color: aquamarine;
+  transform: perspective(250px) rotateY(0deg) translateX(0px) scaleX(1.5)
+    scaleY(1.2);
+}
+
+.slider_b_element:hover ~ .slider_b_element {
+  background-color: brown;
+  transform: perspective(250px) rotateY(-20deg) translateX(20px);
+}
